@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语学习课程</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f5f7fa; margin: 0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 16px; margin-bottom: 30px; text-align: center; }
+        .hero h1 { margin: 0 0 10px 0; font-size: 32px; }
+        .hero p { margin: 0; opacity: 0.9; }
+        
+        .course-item { background: white; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden; }
+        .course-header { padding: 20px; background: #fafafa; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; }
+        .course-header:hover { background: #f0f0f0; }
+        .course-title { font-size: 18px; font-weight: bold; color: #333; }
+        .course-meta { color: #666; font-size: 14px; margin-top: 4px; }
+        .toggle-icon { transition: transform 0.3s; color: #999; }
+        .course-item.active .toggle-icon { transform: rotate(180deg); }
+        
+        .course-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+        .course-item.active .course-content { max-height: 2000px; }
+        .content-inner { padding: 20px; }
+        
+        .module { border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 12px; }
+        .module-header { padding: 12px 16px; background: #f5f5f5; cursor: pointer; font-weight: 600; color: #555; display: flex; justify-content: space-between; }
+        .module-content { padding: 16px; display: none; background: white; }
+        .module.active .module-content { display: block; }
+        
+        .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; border-radius: 8px; }
+        .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        audio { width: 100%; margin: 10px 0; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f5f5f5; font-weight: 600; }
+        
+        .quiz-item { background: #f9f9f9; padding: 12px; margin: 8px 0; border-radius: 6px; }
+        .answer { display: none; color: #27ae60; font-weight: bold; margin-top: 8px; }
+        .show-btn { color: #3498db; cursor: pointer; font-size: 14px; }
+        
+        .badge { display: inline-block; background: #e3f2fd; color: #1976d2; padding: 2px 8px; border-radius: 12px; font-size: 12px; margin-right: 6px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🎓 YouTube 英语学习课程</h1>
+            <p>8步学习法，全面提升口语能力</p>
+        </div>
+
+        <!-- 第1期课程 -->
+        <div class="course-item" onclick="toggleCourse(this)">
+            <div class="course-header">
+                <div>
+                    <div style="margin-bottom: 6px;">
+                        <span class="badge">美音试听</span>
+                        <span style="color: #999; font-size: 14px;">第1期</span>
+                    </div>
+                    <div class="course-title">准备和几个闺蜜出去玩</div>
+                    <div class="course-meta">YouTube博主：Sydney Serena</div>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="course-content">
+                <div class="content-inner">
+                    
+                    <!-- 功能1: 无字幕视频 -->
+                    <div class="module">
+                        <div class="module-header" onclick="toggleModule(event, this)">
+                            <span>🎬 1. 无字幕视频泛听</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="module-content">
+                            <div class="video-wrap">
+                                <!-- 替换为你的B站视频链接 -->
+                                <iframe src="https://player.bilibili.com/player.html?bvid=BV1xx411c7mD" scrolling="no" frameborder="no"></iframe>
+                            </div>
+                            <p style="color: #666; font-size: 14px; margin-top: 8px;">💡 第一次观看时不要看字幕，试着理解大意</p>
+                        </div>
+                    </div>
+
+                    <!-- 功能2: 音频 -->
+                    <div class="module">
+                        <div class="module-header" onclick="toggleModule(event, this)">
+                            <span>🎧 2. 无画面音频精准理解</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="module-content">
+                            <audio controls>
+                                <!-- 替换为你的音频链接 -->
+                                <source src="https://files.catbox.moe/example.mp3" type="audio/mpeg">
+                                您的浏览器不支持音频播放
+                            </audio>
+                            <p style="color: #666; font-size: 14px;">闭上眼睛，只听音频，测试你的听力理解</p>
+                        </div>
+                    </div>
+
+                    <!-- 功能3: 双语字幕视频 -->
+                    <div class="module">
+                        <div class="module-header" onclick="toggleModule(event, this)">
+                            <span>📺 3. 中英文字幕视频学习</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="module-content">
+                            <div class="video-wrap">
+                                <iframe src="https://player.bilibili.com/player.html?bvid=BV1xx411c7mD" scrolling="no" frameborder="no"></iframe>
+                            </div>
+                            <p style="margin-top: 10px;"><a href="#" style="color: #3498db;">📋 下载双语字幕.srt</a></p>
+                        </div>
+                    </div>
+
+                    <!-- 功能4: 重点词汇 -->
+                    <div class="module">
+                        <div class="module-header" onclick="toggleModule(event, this)">
+                            <span>📖 4. 重点词汇学习积累</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="module-content">
+                            <table>
+                                <tr>
+                                    <th>单词/短语</th>
+                                    <th>音标</th>
+                                    <th>词性</th>
+                                    <th>中文释义</th>
+                                </tr>
+                                <tr>
+                                    <td><strong>hang out</strong></td>
+                                    <td>/hæŋ aʊt/</td>
+                                    <td>phr.</td>
+                                    <td>闲逛，出去玩</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>grab</strong></td>
+                                    <td>/ɡræb/</td>
+                                    <td>v.</td>
+                                    <td>抓取，拿取</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 功能5: 地道表达 -->
+                    <div class="module">
+                        <div class="module-header" onclick="toggleModule(event, this)">
+                            <span>💬 5. 连词成句地道表达</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="module-content">
+                            <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+                                <strong style="color: #1976d2;">今日地道表达："I'm down"</strong>
+                                <p style="margin: 5px 0 0 0; color: #555;">含义：我同意/我参加</p>
+                            </div>
+                            <p><strong>场景：</strong>朋友邀请你参加活动时的回应</p>
+                            <p><strong>例句：</strong>"You want to grab dinner tonight?" "Yeah, I'm down!"</p>
+                        </div>
+                    </div>
+
+                    <!-- 功能6: 对照朗读 -->
+                    <div class="module">
+                        <div class="module-header" onclick="toggleModule(event, this)">
+                            <span>🗣 6. 对照中英文本朗读</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="module-content">
+                            <div style="background: #f5f5f5; padding: 12px; border-radius: 6px; margin-bottom: 8px; border-left: 4px solid #2196f3;">
+                                <div style="color: #333; margin-bottom: 4px;"><strong>英文：</strong>So I'm getting ready to hang out with some of my girlfriends today...</div>
+                                <div style="color: #666; font-size: 14px;"><strong>中文：</strong>所以我今天准备和几个闺蜜一起出去玩……</div>
+                            </div>
+                            <div style="background: #f5f5f5; padding: 12px; border-radius: 6px; border-left: 4px solid #4caf50;">
+                                <div style="color: #333; margin-bottom: 4px;"><strong>英文：</strong>We're just gonna grab lunch and probably go shopping...</div>
+                                <div style="color: #666; font-size: 14px;"><strong>中文：</strong>我们打算吃个午饭，可能去逛逛街……</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 功能7: 纯英文文本 -->
+                    <div class="module">
+                        <div class="module-header" onclick="toggleModule(event, this)">
+                            <span>📝 7. 纯英文文本反复练习</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="module-content">
+                            <div style="line-height: 1.8; color: #333; padding: 15px; background: #fafafa; border-radius: 8px;">
+                                So I'm getting ready to hang out with some of my girlfriends today. We're just gonna grab lunch and probably go shopping or something. I haven't seen them in like two weeks, so I'm really excited to catch up with them...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 功能8: 听写填空 -->
+                    <div class="module">
+                        <div class="module-header" onclick="toggleModule(event, this)">
+                            <span>✏️ 8. 重点词听写填空</span>
+                            <span>▼</span>
+                        </div>
+                        <div class="module-content">
+                            <div class="quiz-item">
+                                1. So I'm getting ready to ______ (闲逛) with some of my girlfriends today.
+                                <div class="answer">答案：hang out</div>
+                                <div class="show-btn" onclick="showAnswer(this)">查看答案</div>
+                            </div>
+                            <div class="quiz-item">
+                                2. We're just gonna ______ (获取) lunch and probably go shopping...
+                                <div class="answer">答案：grab</div>
+                                <div class="show-btn" onclick="showAnswer(this)">查看答案</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 第2期示例（可复制粘贴修改） -->
+        <div class="course-item" onclick="toggleCourse(this)">
+            <div class="course-header">
+                <div>
+                    <div style="margin-bottom: 6px;">
+                        <span class="badge" style="background: #e8f5e9; color: #388e3c;">英音试听</span>
+                        <span style="color: #999; font-size: 14px;">第2期</span>
+                    </div>
+                    <div class="course-title">进入医学院的心态准备和挑战</div>
+                    <div class="course-meta">YouTube博主：Zeliha Akpinar</div>
+                </div>
+                <div class="toggle-icon">▼</div>
+            </div>
+            <div class="course-content">
+                <div class="content-inner">
+                    <p style="color: #666; text-align: center;">点击上方展开查看8步学习内容...</p>
+                    <!-- 这里复制第1期的8个module结构，修改内容即可 -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleCourse(item) {
+            item.classList.toggle('active');
+        }
+        function toggleModule(event, header) {
+            event.stopPropagation();
+            header.parentElement.classList.toggle('active');
+        }
+        function showAnswer(btn) {
+            btn.previousElementSibling.style.display = 'block';
+            btn.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
